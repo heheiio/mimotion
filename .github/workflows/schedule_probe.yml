@@ -1,0 +1,28 @@
+name: 定时触发诊断
+
+on:
+  schedule:
+    # 临时诊断：12 月 4 日北京时间 20:17、20:27、20:37。
+    - cron: '17,27,37 12 4 12 *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  print-time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: 打印触发方式与时间
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          {
+            echo "event=$EVENT_NAME"
+            echo "schedule=$EVENT_SCHEDULE"
+            echo "commit=$COMMIT_SHA"
+            date -u '+UTC: %Y-%m-%d %H:%M:%S'
+            TZ=Asia/Shanghai date '+北京时间: %Y-%m-%d %H:%M:%S'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
