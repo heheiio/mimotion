@@ -1,9 +1,6 @@
 name: 定时触发诊断
 
 on:
-  schedule:
-    # 临时诊断：12 月 4 日北京时间 20:17、20:27、20:37。
-    - cron: '17,27,37 12 4 12 *'
   workflow_dispatch:
 
 permissions: {}
