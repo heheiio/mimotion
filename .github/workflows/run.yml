@@ -2,7 +2,8 @@ name: 刷步数
 
 on:
   schedule:
-    - cron: '17 0,2,4,8,11 * * *'
+    # 临时测试：UTC 11:35，即北京时间 19:35；测试后改回日常时间。
+    - cron: '35 11 * * *'
   workflow_dispatch:
 
 jobs:
