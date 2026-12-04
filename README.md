@@ -215,6 +215,7 @@
 - `cron_change_time` 是旧版随机调度的历史记录，不代表当前或下一次运行时间。
 - `定时触发诊断` 仅允许手动运行，打印触发方式和时间，不使用账号密钥，也不修改步数。
 - 2026-12-04 的排查记录：主工作流已重新启用，默认分支及 Actions 权限正常；截至北京时间 21:11，20:17 的主任务和 20:17、20:27、20:37 的独立诊断均未出现 `schedule` 运行记录，手动诊断成功。尚未确认自动触发恢复，临时诊断定时配置已移除。
+- 第二轮隔离：新建不含 Secrets 的工作流由 `push` 成功运行（run ID `47344000389`），但 21:32、21:37、21:42 的定时测试截至 21:52 仍无 `schedule` 记录。期间已在确认没有进行中任务后关闭并恢复仓库级 Actions，复核所有工作流仍启用。第二轮临时工作流现已移除，主工作流固定时间配置保留。
 - 若后续仍只有手动运行记录，可携带以上时间和 Actions 链接联系 GitHub Support，检查仓库的定时事件调度；参考 [GitHub 官方 schedule 文档](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
 
 ## 本地开发
